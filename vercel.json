@@ -1,6 +1,14 @@
 {
     "rewrites": [
         {
+            "source": "/:path+/manifest.json",
+            "destination": "/manifest.json"
+        },
+        {
+            "source": "/:path+/assets/:file*",
+            "destination": "/assets/:file*"
+        },
+        {
             "source": "/(.*)",
             "destination": "/"
         }
@@ -16,7 +24,7 @@
             ]
         },
         {
-            "source": "/manifest.json",
+            "source": "/:path*/manifest.json",
             "headers": [
                 {
                     "key": "Access-Control-Allow-Origin",
