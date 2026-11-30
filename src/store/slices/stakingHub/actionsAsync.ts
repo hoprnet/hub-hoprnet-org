@@ -11,6 +11,7 @@ import {
   HOPR_CHANNELS_SMART_CONTRACT_ADDRESS,
   wxHOPR_TOKEN_SMART_CONTRACT_ADDRESS,
   WEBAPI_URL,
+  BLOKLI_URL,
 } from '../../../../config';
 import { web3 } from '@hoprnet/hopr-sdk';
 import { Address, PublicClient, WalletClient, parseEther, publicActions } from 'viem';
@@ -467,9 +468,16 @@ const getNodeBalanceThunk = createAsyncThunk<
 const getTotalStakedwxHoprThunk = createAsyncThunk<TotalStaked | null, void, { state: RootState }>(
   'stakingHub/getTotalStakedwxHopr',
   async () => {
-    const rez = await fetch(`https://webapi.hoprnet.org/api/hub/getStakingData`);
+    const rez = await fetch(BLOKLI_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query: '{ safesBalance { __typename ... on SafesBalance { balance } } }' }),
+    });
     const json = await rez.json();
-    return json.balances[0] || null;
+    const safesBalance = json.data?.safesBalance;
+    if (safesBalance?.__typename !== 'SafesBalance') return null;
+    // balance comes as "<amount> wxHOPR"
+    return { wxHoprBalance: safesBalance.balance.split(' ')[0] };
   },
   {
     condition: (_, { getState }) => {

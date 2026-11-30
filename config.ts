@@ -39,6 +39,9 @@ export const WEBAPI_URL = 'https://webapi.hoprnet.org/api';
 export const STAKE_SUBGRAPH = 'https://webapi.hoprnet.org/api/hub/subgraph-allSeasons';
 export const STAKING_V2_SUBGRAPH = 'https://webapi.hoprnet.org/api/hub/subgraph-dufour';
 
+// Blokli
+export const BLOKLI_URL = 'https://blokli.piz-palu.gnosisvpn.io/graphql';
+
 // Wallet Connect
 export const VITE_WALLET_CONNECT_PROJECT_ID = import.meta.env.VITE_WALLET_CONNECT_PROJECT_ID;
 
