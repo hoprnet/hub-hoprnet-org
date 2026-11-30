@@ -235,6 +235,8 @@ export default function ConnectWeb3({ inTheAppBar, open, onClose }: ConnectWeb3P
           return '/assets/wallets/Brave-wallet.png';
         case 'walletConnect':
           return '/assets/wallets/WalletConnect-Icon.svg';
+        case 'safe':
+          return '/assets/safe-icon-green-circle.svg';
         default:
           if (!connector.icon) return '/assets/wallet-icon.svg';
           else return connector.icon;

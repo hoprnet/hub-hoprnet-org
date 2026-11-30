@@ -122,7 +122,14 @@ export default function NetworkOverlay() {
         <div>
           Hub is designed to work on <span className="bold">GNOSIS Chain</span>
         </div>
-        <Button onClick={handleSwitchChain}>Switch network to GNOSIS</Button>
+        {
+          // A Safe lives on one chain, so the Safe App can't switch networks
+          IS_SAFE_APP ? (
+            <div>Open the Hub from a Safe on GNOSIS Chain.</div>
+          ) : (
+            <Button onClick={handleSwitchChain}>Switch network to GNOSIS</Button>
+          )
+        }
       </Overlay>
     );
   }
