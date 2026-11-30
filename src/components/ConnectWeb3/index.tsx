@@ -279,7 +279,7 @@ export default function ConnectWeb3({ inTheAppBar, open, onClose }: ConnectWeb3P
                   </p>
                 </div>
                 <div className="dropdown-icon">
-                  <DropdownArrow src="/assets/dropdown-arrow.svg" />
+                  {!IS_SAFE_APP && <DropdownArrow src="/assets/dropdown-arrow.svg" />}
                 </div>
               </Web3Button>
               <Menu
