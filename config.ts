@@ -1,5 +1,8 @@
 export const environment:('dev' | 'node' | 'web3') = 'web3'; //'node';
 
+// True when the hub is opened as a Safe App (inside the Safe{Wallet} iframe)
+export const IS_SAFE_APP = typeof window !== 'undefined' && window.parent !== window;
+
 // Smart Contracts
 export const mHOPR_TOKEN_SMART_CONTRACT_ADDRESS = '0x66225dE86Cac02b32f34992eb3410F59DE416698';
 export const xHOPR_TOKEN_SMART_CONTRACT_ADDRESS = '0xD057604A14982FE8D88c5fC25Aac3267eA142a08';

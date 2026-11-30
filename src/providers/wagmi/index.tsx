@@ -32,7 +32,11 @@ const config = createConfig({
       projectId: VITE_WALLET_CONNECT_PROJECT_ID,
     }),
     // Only usable when the hub is opened as a Safe App
-    safe({ allowedDomains: [/^app\.safe\.global$/] }),
+    safe({
+      allowedDomains: [/^https:\/\/app\.safe\.global$/],
+      // the default 10ms is too short for Safe{Wallet} to answer
+      unstable_getInfoTimeout: 2000,
+    }),
   ],
   transports: {
     [gnosis.id]: fallback([

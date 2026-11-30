@@ -14,6 +14,7 @@ import { safeActions } from '../../store/slices/safe';
 import { stakingHubActions, stakingHubActionsAsync } from '../../store/slices/stakingHub';
 
 // wagmi
+import { IS_SAFE_APP } from '../../../config';
 import { type Connector, useConnect, useDisconnect, useConnection, useConnectors  } from 'wagmi';
 import { truncateEthereumAddress } from '../../utils/blockchain';
 import { web3Actions } from '../../store/slices/web3';
@@ -214,6 +215,8 @@ export default function ConnectWeb3({ inTheAppBar, open, onClose }: ConnectWeb3P
   };
 
   const handleWeb3ButtonClick = (event: React.MouseEvent<HTMLElement>) => {
+    // In the Safe App the Safe is the wallet: nothing to connect or disconnect
+    if (IS_SAFE_APP) return;
     if (!isConnected) {
       dispatch(web3Actions.setModalOpen(true));
     } else {
@@ -290,7 +293,7 @@ export default function ConnectWeb3({ inTheAppBar, open, onClose }: ConnectWeb3P
         </AppBarContainer>
       )}
       <Modal
-        open={modalOpen}
+        open={modalOpen && !IS_SAFE_APP}
         onClose={handleClose}
         title={localError ? 'ERROR' : 'CONNECT A WALLET'}
         disableScrollLock={true}

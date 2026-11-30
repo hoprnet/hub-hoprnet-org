@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { wxHOPR_TOKEN_SMART_CONTRACT_ADDRESS, xHOPR_TOKEN_SMART_CONTRACT_ADDRESS } from '../../../config';
+import { wxHOPR_TOKEN_SMART_CONTRACT_ADDRESS, xHOPR_TOKEN_SMART_CONTRACT_ADDRESS, IS_SAFE_APP } from '../../../config';
 import { getChainName } from '../../utils/getChainName';
 import { erc721Abi } from 'viem';
 
@@ -29,7 +29,7 @@ export default function WagmiUpdater() {
 
   // Opened as a Safe App (inside the Safe{Wallet} iframe): connect to the Safe automatically
   useEffect(() => {
-    if (window === window.parent) return;
+    if (!IS_SAFE_APP) return;
     const safeConnector = connectors.find((connector) => connector.id === 'safe');
     if (safeConnector) connect.mutate({ connector: safeConnector });
   }, []);

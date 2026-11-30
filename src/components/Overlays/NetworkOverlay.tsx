@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { IS_SAFE_APP } from '../../../config';
 import styled from '@emotion/styled';
 import { useSwitchChain } from 'wagmi';
 import { getChainName } from '../../utils/getChainName';
@@ -87,7 +88,8 @@ export default function NetworkOverlay() {
     }
   };
 
-  if (loading) {
+  // In the Safe App the Safe gets connected automatically
+  if (loading || (!isConnected && IS_SAFE_APP)) {
     return (
       <Overlay className={'OverlayWrongNetwork'}>
         <style>{css}</style>
