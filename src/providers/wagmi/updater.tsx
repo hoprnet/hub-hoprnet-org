@@ -5,7 +5,7 @@ import { erc721Abi } from 'viem';
 
 // wagmi
 import { useBalance, useConnection, useBlockNumber, useReadContracts } from 'wagmi';
-import { useWalletClient } from 'wagmi';
+import { useWalletClient, useConnect, useConnectors } from 'wagmi';
 
 // Redux
 import { useAppDispatch, useAppSelector } from '../../store';
@@ -24,6 +24,15 @@ export default function WagmiUpdater() {
 
   // Wallet Account
   const { address, chainId, isConnected, connector } = useConnection();
+  const connect = useConnect();
+  const connectors = useConnectors();
+
+  // Opened as a Safe App (inside the Safe{Wallet} iframe): connect to the Safe automatically
+  useEffect(() => {
+    if (window === window.parent) return;
+    const safeConnector = connectors.find((connector) => connector.id === 'safe');
+    if (safeConnector) connect.mutate({ connector: safeConnector });
+  }, []);
 
   // **********************
   // Leaving for on-going testing of wagmi losing connection with wallet
@@ -82,7 +91,7 @@ export default function WagmiUpdater() {
       dispatch(web3Actions.setAccount(address));
       dispatch(web3Actions.setConnected(isConnected));
       // dispatch(web3ActionsAsync.getCommunityNftsOwnedByWallet({ account: address }));
-      dispatch(stakingHubActionsAsync.getHubSafesByOwnerThunk(address));
+      // dispatch(stakingHubActionsAsync.getHubSafesByOwnerThunk(address));
     }
     if (!isConnected) {
       dispatch(web3Actions.setConnected(isConnected));

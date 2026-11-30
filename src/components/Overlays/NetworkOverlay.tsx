@@ -118,7 +118,7 @@ export default function NetworkOverlay() {
         <style>{css}</style>
         <div>You are connected to {chainName}</div>
         <div>
-          Staking Hub is designed to work on <span className="bold">GNOSIS Chain</span>
+          Hub is designed to work on <span className="bold">GNOSIS Chain</span>
         </div>
         <Button onClick={handleSwitchChain}>Switch network to GNOSIS</Button>
       </Overlay>

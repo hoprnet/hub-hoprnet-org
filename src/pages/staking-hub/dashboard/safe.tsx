@@ -399,7 +399,7 @@ function SafeDashboard() {
       />
       <div id="extra-info">
         <p className="center">
-          In order to adjust the settings of your safe or transfer assets that are not supported by the HOPR Staking Hub
+          In order to adjust the settings of your safe or transfer assets that are not supported by the HOPR Hub
           use any of the below mentioned third party general purpose Safe user interfaces:
         </p>
         <div className="center">

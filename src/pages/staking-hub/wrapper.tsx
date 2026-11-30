@@ -38,12 +38,11 @@ import SafeTransactionButton from '../../components/SafeTransactionButton';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import LaunchIcon from '@mui/icons-material/Launch';
 import { web3 } from '@hoprnet/hopr-sdk';
-import { IconButton, Paper, TextField, InputAdornment, Button as MuiButton } from '@mui/material';
+import { Alert, IconButton, Paper, TextField, InputAdornment, Button as MuiButton } from '@mui/material';
 // import {
 //   Select,
 //   MenuItem,
 // } from '@mui/material';
-import Select from '../../future-hopr-lib-components/Select';
 import { safe } from 'wagmi/connectors';
 
 const StyledPaper = styled(Paper)`
@@ -170,7 +169,7 @@ function WrapperPage() {
   const dispatch = useAppDispatch();
   const { data: signer } = useWalletClient();
   const publicClient = usePublicClient();
-  const [fundsSource, set_fundsSource] = useState<'wallet' | 'safe'>('safe');
+  const [fundsSource, set_fundsSource] = useState<'wallet' | 'safe'>('wallet');
   const [xhoprValue, set_xhoprValue] = useState('');
   const [wxhoprValue, set_wxhoprValue] = useState('');
   const [showTxInfo, set_showTxInfo] = useState(false);
@@ -398,7 +397,7 @@ function WrapperPage() {
   const { connector } = useConnection();
   useEffect(() => {
     if (
-      connector?.id === 'walletConnect' &&
+      (connector?.id === 'walletConnect' || connector?.id === 'safe') &&
       hash &&
       isLoading &&
       walletBalance.xHopr.value !== safeTxOverwrite.xHOPRBefore &&
@@ -605,43 +604,29 @@ function WrapperPage() {
       <StepContainer
         title="Wrapper"
         description={
-          <p>
-            Utility to wrap (xHOPR &#8594; wxHOPR) and unwrap (wxHOPR &#8594; xHOPR) xHOPR tokens.
-            <br />
-            <Select
-              value={fundsSource}
-              onChange={(event) => {
-                set_fundsSource(event.target.value as 'wallet' | 'safe');
-              }}
-              label={'Funds source'}
-              labelId="funds-source-select-label"
-              style={{ width: '300px', textAlign: 'left' }}
-              size="small"
-              values={[
-                {
-                  name: 'Your connected wallet',
-                  value: 'wallet',
-                  icon: (
-                    <img
-                      src={walletIcon || ''}
-                      alt="Wallet Icon"
-                    />
-                  ),
-                },
-                {
-                  name: 'Your safe',
-                  value: 'safe',
-                  disabled: safesByOwner.length === 0 || !safeAddress,
-                  icon: (
-                    <img
-                      src="/assets/safe-icon.svg"
-                      alt="Safe Icon"
-                    />
-                  ),
-                },
-              ]}
-            />
-          </p>
+          <>
+            <p>Utility to wrap (xHOPR &#8594; wxHOPR) and unwrap (wxHOPR &#8594; xHOPR) xHOPR tokens.</p>
+            <Alert
+              severity="info"
+              style={{ margin: '16px auto 0', width: 'fit-content', maxWidth: '100%', boxSizing: 'border-box', textAlign: 'left' }}
+            >
+              If you want to exchange in your Safe directly, use the{' '}
+              <a
+                href="https://app.safe.global/share/safe-app?appUrl=https://hub.hoprnet.org/staking/wrapper"
+                target="_blank"
+                rel="noreferrer"
+                style={{ whiteSpace: 'nowrap', textDecoration: 'underline' }}
+              >
+                <img
+                  src="/assets/safe-icon-green.svg"
+                  alt="Safe logo"
+                  style={{ height: '18px', width: '18px', verticalAlign: 'text-bottom', marginRight: '4px' }}
+                />
+                Safe App
+              </a>
+              .
+            </Alert>
+          </>
         }
         image={{
           src: '/assets/wrapper-wallet-wallet.png',

@@ -12,7 +12,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 //wagmi connectors
 import { createWalletClient, custom, publicActions } from 'viem';
-import { injected, walletConnect } from 'wagmi/connectors';
+import { injected, walletConnect, safe } from 'wagmi/connectors';
 import { VITE_WALLET_CONNECT_PROJECT_ID } from '../../../config';
 import { http } from 'wagmi';
 
@@ -31,6 +31,8 @@ const config = createConfig({
     walletConnect({
       projectId: VITE_WALLET_CONNECT_PROJECT_ID,
     }),
+    // Only usable when the hub is opened as a Safe App
+    safe({ allowedDomains: [/^app\.safe\.global$/] }),
   ],
   transports: {
     [gnosis.id]: fallback([

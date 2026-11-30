@@ -1,6 +1,6 @@
 {
   "name": "hub-hoprnet-org",
-  "version": "1.8.1",
+  "version": "2.0.0",
   "private": true,
   "dependencies": {
     "@emotion/react": "^11.13.3",
@@ -38,11 +38,11 @@
   },
   "scripts": {
     "dev": "vite",
-    "dev:clean": "npm run dev -- --force",
+    "dev:clean": "pnpm dev --force",
     "build": "tsc && vite build",
     "serve": "vite preview --port 3000",
     "lint": "eslint --fix --ext .js,.jsx,.ts,.tsx ./src",
-    "format": "yarn prettier --write ./src",
+    "format": "prettier --write ./src",
     "format-lint": "prettier-eslint --write \"src/**/*.{js,jsx,ts,tsx}\"",
     "prepare": "husky install"
   },
@@ -67,8 +67,9 @@
       "last 1 safari version"
     ]
   },
-  "packageManager": "yarn@1.22.22",
+  "packageManager": "pnpm@12.23.0",
   "devDependencies": {
+    "@emotion/babel-plugin": "^11.13.5",
     "@types/canvas-confetti": "^1.6.0",
     "@types/jest": "^27.0.1",
     "@types/lodash": "^4.14.197",
@@ -93,9 +94,5 @@
     "vite-plugin-checker": "^0.12.0",
     "vite-plugin-node-polyfills": "^0.25.0",
     "vite-plugin-svgr": "^4.5.0"
-  },
-  "resolutions": {
-    "color-string": "1.5.5",
-    "qs": "6.14.1"
   }
 }

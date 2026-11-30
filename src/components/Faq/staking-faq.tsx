@@ -55,7 +55,7 @@ const stakingFaq: FaqData = {
             target="_blank"
             rel="noreferrer"
           >
-            staking hub
+            hub
           </a>
           .
         </span>
@@ -137,7 +137,7 @@ const stakingFaq: FaqData = {
             target="_blank"
             rel="noreferrer"
           >
-            staking hub
+            hub
           </a>
           .
         </span>
@@ -323,7 +323,7 @@ const stakingFaq: FaqData = {
             target="_blank"
             rel="noopener noreferrer"
           >
-            staking hub
+            hub
           </a>
           .
         </span>
@@ -594,7 +594,7 @@ const stakingFaq: FaqData = {
       id: 1,
       title: 'What are owner(s)?',
       content:
-        'Owners are external wallets whose private keys you use to sign transactions within the Staking Hub. You can edit the owners for your Safe and how many signatures are needed to confirm a single transaction.',
+        'Owners are external wallets whose private keys you use to sign transactions within the Hub. You can edit the owners for your Safe and how many signatures are needed to confirm a single transaction.',
     },
     {
       id: 2,
