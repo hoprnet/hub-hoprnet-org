@@ -15,12 +15,16 @@ const Web3Container = styled.div`
   border-radius: 1rem;
   display: flex;
   gap: 8px;
-  width: calc(190px + 2 * 8px);
+  width: calc(126px + 2 * 8px);
   padding: 8px;
   font-size: 12px;
   /* margin-right: 8px; */
   box-shadow: 0px 2px 1px -1px rgba(0, 0, 0, 0.2), 0px 1px 1px 0px rgba(0, 0, 0, 0.14),
     0px 1px 3px 0px rgba(0, 0, 0, 0.12);
+  &:not(.inTheDrawer) {
+    align-self: flex-end;
+    margin-right: 8px;
+  }
   &.inTheDrawer {
     @media (min-width: ${WidthShowInfoBar}) {
       display: none;
@@ -152,10 +156,8 @@ function shrinkNumber(value?: string | number | undefined | null): string {
 }
 
 export default function Details(props: Props) {
-  const selectedSafeAddress = useAppSelector((store) => store.safe.selectedSafe.data.safeAddress);
   const web3Connected = useAppSelector((store) => store.web3.status.connected);
   const walletBalance = useAppSelector((store) => store.web3.balance);
-  const safeBalance = useAppSelector((store) => store.safe.balance.data);
 
   const web3Drawer = (
     <Web3Container
@@ -191,40 +193,6 @@ export default function Details(props: Props) {
           <Text>xDAI</Text>
         </IconAndText>
       </TitleColumn>
-      <DataColumn show={!!selectedSafeAddress}>
-        {selectedSafeAddress && (
-          <>
-            <DataTitle>Safe</DataTitle>
-            <Data>
-              <Tooltip
-                title={
-                  safeBalance.wxHopr.formatted && safeBalance.wxHopr.formatted !== '0'
-                    ? safeBalance.wxHopr.formatted
-                    : null
-                }
-              >
-                <p>{shrinkNumber(safeBalance.wxHopr.formatted)}</p>
-              </Tooltip>
-              <Tooltip
-                title={
-                  safeBalance.xHopr.formatted && safeBalance.xHopr.formatted !== '0'
-                    ? safeBalance.xHopr.formatted
-                    : null
-                }
-              >
-                <p>{shrinkNumber(safeBalance.xHopr.formatted)}</p>
-              </Tooltip>
-              <Tooltip
-                title={
-                  safeBalance.xDai.formatted && safeBalance.xDai.formatted !== '0' ? safeBalance.xDai.formatted : null
-                }
-              >
-                <p>{shrinkNumber(safeBalance.xDai.formatted)}</p>
-              </Tooltip>
-            </Data>
-          </>
-        )}
-      </DataColumn>
       <DataColumn>
         <DataTitle>Wallet</DataTitle>
         <Data>

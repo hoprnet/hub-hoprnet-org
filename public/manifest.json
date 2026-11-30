@@ -1,6 +1,8 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "HOPR Hub",
+  "name": "HOPR Hub",
+  "description": "Wrap and unwrap xHOPR and wxHOPR tokens on Gnosis Chain.",
+  "iconPath": "assets/hopr_logo.svg",
   "icons": [
     {
       "src": "favicon.ico",

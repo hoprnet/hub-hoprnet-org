@@ -543,7 +543,7 @@ function SafeSection() {
       </button>
       <h2>safe store</h2>
       <pre>{JSON.stringify(safe, null, 4)}</pre>
-      <h2>Staking Hub store</h2>
+      <h2>Hub store</h2>
       <pre>{JSON.stringify(stakingHub, null, 4)}</pre>
     </Section>
   );

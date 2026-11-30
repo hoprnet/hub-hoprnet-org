@@ -40,7 +40,7 @@ import GnoAirdrop from './pages/staking-hub/gno-airdrop';
 // Layout
 import Layout from './future-hopr-lib-components/Layout';
 import ConnectWeb3 from './components/ConnectWeb3';
-import ConnectSafe from './components/ConnectSafe';
+// import ConnectSafe from './components/ConnectSafe';
 import NotificationBar from './components/NotificationBar';
 import InfoBar from './components/InfoBar';
 
@@ -82,7 +82,7 @@ export type ApplicationMapType = {
 
 export const applicationMapStakingHub: ApplicationMapType = [
   {
-    groupName: 'STAKING HUB',
+    groupName: 'HUB',
     path: 'staking',
     icon: <DevelopIcon />,
     items: [
@@ -314,7 +314,7 @@ const LayoutEnhanced = () => {
       itemsNavbarRight={
         <>
           {(environment === 'dev' || environment === 'node') && <NotificationBar />}
-          {(environment === 'dev' || environment === 'web3') && <ConnectSafe />}
+          {/* {(environment === 'dev' || environment === 'web3') && <ConnectSafe />} */}
           {(environment === 'dev' || environment === 'web3') && <ConnectWeb3 inTheAppBar />}
         </>
       }

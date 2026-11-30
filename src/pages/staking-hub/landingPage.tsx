@@ -14,7 +14,7 @@ import { web3Actions } from '../../store/slices/web3';
 import { stakingHubActionsAsync } from '../../store/slices/stakingHub';
 
 // Mui
-import { Accordion, AccordionDetails, AccordionSummary, Card, Chip } from '@mui/material';
+import { Accordion, AccordionDetails, AccordionSummary, Alert, Card, Chip } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 
 const StyledContainer = styled.div`
@@ -364,7 +364,7 @@ const StakingLandingPage = () => {
             />
           </ImageContainer>
 
-          <Title>HOPR STAKING HUB</Title>
+          <Title>HOPR HUB</Title>
           <Description>
             Earn $HOPR while providing web3 users with the data privacy and autonomy Web 2.0 never did. Create your HOPR
             Safe and start running a Node now!
@@ -387,6 +387,26 @@ const StakingLandingPage = () => {
               CONNECT WALLET
             </StyledButton>
           )}
+          <Alert
+            severity="info"
+            style={{ textAlign: 'left' }}
+          >
+            If you need to access your funds stored in a Safe, use the{' '}
+            <a
+              href="https://app.safe.global/welcome/accounts"
+              target="_blank"
+              rel="noreferrer"
+              style={{ whiteSpace: 'nowrap', textDecoration: 'underline' }}
+            >
+              <img
+                src="/assets/safe-icon-green.svg"
+                alt="Safe logo"
+                style={{ height: '18px', width: '18px', verticalAlign: 'text-bottom', marginRight: '4px' }}
+              />
+              Safe App
+            </a>
+            .
+          </Alert>
           <BrandsSection>
             <Brand>
               <BrandText>DEVELOPED USING</BrandText>
@@ -631,19 +651,19 @@ const faq: FaqData = [
     id: 1,
     title: 'Can anyone join the network?',
     content:
-      'Yes, but after creating your HOPR Safe and funding it, you must wait to be given access to the network. You can only run a HOPR Node within the latest version of the HOPR network.',
+      'Yes. You can only run a HOPR Node within the latest version of the HOPR network.',
   },
   {
     id: 2,
     title: 'How much can I expect to earn running a HOPR Node?',
     content: (
       <span>
-        The amount of $HOPR earned will vary depending on your stake, the number of Nodes in the network, your
-        availability and how well-connected you are in the network. It's expected that the average Node will earn an APY
-        of 10-15%, but you can find a complete breakdown of the economic model of reward distribution and strategies to
-        increase your share{' '}
+        There is no APR and no fixed reward. Your Node earns tickets for the packets it actually relays, from both
+        cover traffic and real users. Whether a ticket wins depends on the ticket winning probability, and its value
+        depends on the ticket price; both are still being tuned. A reachable Node with good hardware, a fast connection
+        and funded channels relays more traffic and earns more. Read more{' '}
         <a
-          href="https://twitter.com/hoprnet/status/1696539901305790534"
+          href="https://docs.hoprnet.org/node/frequently-asked-questions"
           target="_blank"
           rel="noreferrer"
         >
@@ -656,7 +676,7 @@ const faq: FaqData = [
     id: 3,
     title: 'How much do I need to stake to earn money?',
     content:
-      'You need to stake a minimum of 30,000 wxHOPR to join the network. All Node runners with reachable, connected Nodes will earn wxHOPR tokens based on their stake.',
+      'As little as 100 wxHOPR is enough, but the more you stake, the better.',
   },
   {
     id: 4,
