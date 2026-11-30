@@ -122,8 +122,6 @@ const createVanillaSafeWithConfigThunk = createAsyncThunk<
         to: deploymentTransaction.to as `0x${string}`,
         value: BigInt(deploymentTransaction.value),
         data: deploymentTransaction.data as `0x${string}`,
-        // TODO: Fix types
-        //@ts-expect-error viem types, did acording to the docs...
         chain: gnosis,
       })
 
