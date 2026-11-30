@@ -23,13 +23,13 @@ import SectionWeb3 from './pages/staking-hub/web3';
 import SectionSafe from './pages/staking-hub/safe';
 import WrapperPage from './pages/staking-hub/wrapper';
 import StakingScreen from './pages/staking-hub/dashboard/staking';
-import SafeWithdraw from './pages/staking-hub/safeWithdraw';
+// import SafeWithdraw from './pages/staking-hub/safeWithdraw';
 import NodeAdded from './pages/staking-hub/dashboard/node';
 import SafeActions from './pages/staking-hub/dashboard/transactions';
 import NoNodeAdded from './pages/staking-hub/dashboard/noNodeAdded';
-import Onboarding from './pages/staking-hub/onboarding';
-import OnboardingNextNode from './pages/staking-hub/onboarding/nextNode';
-import Dashboard from './pages/staking-hub/dashboard';
+// import Onboarding from './pages/staking-hub/onboarding';
+// import OnboardingNextNode from './pages/staking-hub/onboarding/nextNode';
+// import Dashboard from './pages/staking-hub/dashboard';
 import StakewxHOPR from './pages/staking-hub/stakewxHOPR';
 import StakexDAI from './pages/staking-hub/stakexDai';
 import SetAllowance from './pages/staking-hub/setAllowance';
@@ -51,10 +51,10 @@ import SavingsIcon from '@mui/icons-material/Savings';
 import DevelopIcon from '@mui/icons-material/Code';
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import PaidIcon from '@mui/icons-material/Paid';
-import WalletIcon from '@mui/icons-material/Wallet';
-import TrainIcon from './future-hopr-lib-components/Icons/TrainIcon';
-import OnboardingIcon from './future-hopr-lib-components/Icons/OnboardingIcon';
-import SpaceDashboardIcon from '@mui/icons-material/SpaceDashboard';
+// import WalletIcon from '@mui/icons-material/Wallet';
+// import TrainIcon from './future-hopr-lib-components/Icons/TrainIcon';
+// import OnboardingIcon from './future-hopr-lib-components/Icons/OnboardingIcon';
+// import SpaceDashboardIcon from '@mui/icons-material/SpaceDashboard';
 import TermsOfService from './pages/TermsOfService';
 import PrivacyNotice from './pages/PrivacyNotice';
 import MetaMaskFox from './future-hopr-lib-components/Icons/MetaMaskFox';
@@ -93,35 +93,35 @@ export const applicationMapStakingHub: ApplicationMapType = [
         icon: <SavingsIcon />,
         element: <StakingLandingPage />,
       },
-      {
-        name: 'Onboarding',
-        path: 'onboarding',
-        icon: <OnboardingIcon />,
-        element: <Onboarding />,
-        loginNeeded: 'web3',
-      },
-      {
-        name: 'Onboarding',
-        path: 'onboarding/nextNode',
-        icon: <TrainIcon />,
-        element: <OnboardingNextNode />,
-        loginNeeded: 'web3',
-        inDrawer: false,
-      },
-      {
-        name: 'Dashboard',
-        path: 'dashboard',
-        icon: <SpaceDashboardIcon />,
-        element: <Dashboard />,
-        loginNeeded: 'safe',
-      },
-      {
-        name: 'Withdraw',
-        path: 'withdraw',
-        icon: <WalletIcon />,
-        element: <SafeWithdraw />,
-        loginNeeded: 'safe',
-      },
+      // {
+      //   name: 'Onboarding',
+      //   path: 'onboarding',
+      //   icon: <OnboardingIcon />,
+      //   element: <Onboarding />,
+      //   loginNeeded: 'web3',
+      // },
+      // {
+      //   name: 'Onboarding',
+      //   path: 'onboarding/nextNode',
+      //   icon: <TrainIcon />,
+      //   element: <OnboardingNextNode />,
+      //   loginNeeded: 'web3',
+      //   inDrawer: false,
+      // },
+      // {
+      //   name: 'Dashboard',
+      //   path: 'dashboard',
+      //   icon: <SpaceDashboardIcon />,
+      //   element: <Dashboard />,
+      //   loginNeeded: 'safe',
+      // },
+      // {
+      //   name: 'Withdraw',
+      //   path: 'withdraw',
+      //   icon: <WalletIcon />,
+      //   element: <SafeWithdraw />,
+      //   loginNeeded: 'safe',
+      // },
       {
         name: 'Wrapper',
         path: 'wrapper',

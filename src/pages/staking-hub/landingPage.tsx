@@ -5,22 +5,17 @@ import styled from '@emotion/styled';
 // HOPR Components
 import Brick from '../../future-hopr-lib-components/Brick';
 import Button from '../../future-hopr-lib-components/Button';
-import ContinueOnboarding from '../../components/Modal/staking-hub/ContinueOnboarding';
-import CardWithAccordionSteps from '../../components/CardWithAccordionSteps';
 import Footer from '../../future-hopr-lib-components/Layout/footer';
 import Section from '../../future-hopr-lib-components/Section';
 
 // Store
 import { useAppDispatch, useAppSelector } from '../../store';
 import { web3Actions } from '../../store/slices/web3';
-import { stakingHubActions, stakingHubActionsAsync } from '../../store/slices/stakingHub';
+import { stakingHubActionsAsync } from '../../store/slices/stakingHub';
 
 // Mui
 import { Accordion, AccordionDetails, AccordionSummary, Card, Chip } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-
-// Web3
-import { useSwitchChain, usePublicClient, useWalletClient, useChainId, useConnection,   } from 'wagmi'
 
 const StyledContainer = styled.div`
   align-items: center;
@@ -161,31 +156,6 @@ const SideDescription = styled.p`
   }
 `;
 
-const WhiteSideTitle = styled.h2`
-  color: #ffffff !important;
-  font-size: 50px;
-  font-weight: 400;
-  margin-block: 0rem;
-  text-transform: uppercase;
-  text-align: left;
-`;
-
-const WhiteSideDescription = styled.ul`
-  color: #ffffff;
-  font-size: 18px;
-  font-weight: 600;
-  max-width: 74ch;
-  text-align: justify;
-`;
-
-const WhiteMediumText = styled.p`
-  font-weight: 600;
-  font-size: 24px;
-  color: #ffffff;
-  line-height: 40px;
-  text-align: left;
-`;
-
 const MediumText = styled.p`
   font-weight: 400;
   font-size: 24px;
@@ -235,15 +205,6 @@ const BrandImage = styled.div`
   justify-content: center;
   height: 50px;
   margin-bottom: 24px;
-`;
-
-const WhiteTitle = styled.h2`
-  color: #ffffff;
-  font-size: 60px;
-  font-weight: 400;
-  margin-block: 0rem;
-  text-transform: uppercase;
-  margin-top: 2rem;
 `;
 
 const StyledCard = styled(Card)`
@@ -358,14 +319,9 @@ type FaqData = FaqElement[];
 const StakingLandingPage = () => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
-  const { chainId: walletChainId } = useConnection();
-  const switchChain = useSwitchChain();
   const [expandedId, set_expandedId] = useState<number | false>(false);
   const status = useAppSelector((store) => store.web3.status);
-  const onboardingStatus = useAppSelector((store) => store.stakingHub.onboarding.status);
   const totalwxHoprStakeRaw = useAppSelector((store) => store.stakingHub.totalStaked.data?.wxHoprBalance);
-  const [buttonToShow, set_buttonToShow] = useState<'CONNECT_WALLET' | 'START_ONBOARDING' | 'CONTINUE_ONBOARDING' | 'VIEW_DASHBOARD' | 'SWITCH_TO_GNOSIS'>('CONNECT_WALLET');
-  const [switchingChainStarted, set_switchingChainStarted] = useState(false);
 
   const totalwxHoprStake = totalwxHoprStakeRaw
     ? Math.floor(parseFloat(totalwxHoprStakeRaw)).toLocaleString()
@@ -383,20 +339,6 @@ const StakingLandingPage = () => {
     }
   }, [totalwxHoprStakeRaw, dispatch]);
 
-  useEffect(() => {
-    if (!status.connected) {
-      set_buttonToShow('CONNECT_WALLET');
-    } else if (status.connected && walletChainId !== 100) {
-      set_buttonToShow('SWITCH_TO_GNOSIS');
-    } else if (onboardingStatus === 'COMPLETED') {
-      set_buttonToShow('VIEW_DASHBOARD');
-    } else if (onboardingStatus === 'IN_PROGRESS') {
-      set_buttonToShow('CONTINUE_ONBOARDING');
-    } else if (onboardingStatus === 'NOT_STARTED') {
-      set_buttonToShow('START_ONBOARDING');
-    }
-  }, [status.connected, walletChainId, onboardingStatus]);
-
   return (
     <>
       <Section
@@ -404,7 +346,6 @@ const StakingLandingPage = () => {
         fullHeightMin
         gradient
       >
-        <ContinueOnboarding />
         {totalwxHoprStake && (
           <TotalStake>
             <p>Total Stake wxHOPR</p>
@@ -428,56 +369,22 @@ const StakingLandingPage = () => {
             Earn $HOPR while providing web3 users with the data privacy and autonomy Web 2.0 never did. Create your HOPR
             Safe and start running a Node now!
           </Description>
-          {buttonToShow === 'SWITCH_TO_GNOSIS' && (
+          {status.connected && (
             <StyledButton
               onClick={() => {
-                set_switchingChainStarted(true);
-                switchChain.mutate({ chainId: 100 });
-                setTimeout(() => {
-                  set_switchingChainStarted(false);
-                }, 30_000);
+                navigate('/staking/wrapper');
               }}
-              pending={switchingChainStarted || onboardingStatus === 'FETCHING'}
             >
-              Switch to Gnosis
+              GO TO THE WRAPPER
             </StyledButton>
           )}
-          {buttonToShow === 'CONNECT_WALLET' && (
+          {!status.connected && (
             <StyledButton
               onClick={() => {
                 dispatch(web3Actions.setModalOpen(true));
               }}
             >
               CONNECT WALLET
-            </StyledButton>
-          )}
-          {buttonToShow === 'START_ONBOARDING' && (
-            <StyledButton
-              onClick={() => {
-                navigate('/staking/onboarding');
-                dispatch(stakingHubActions.setOnboardingStep(0));
-              }}
-            >
-              START ONBOARDING
-            </StyledButton>
-          )}
-          {buttonToShow === 'CONTINUE_ONBOARDING' && (
-            <StyledButton
-              onClick={() => {
-                navigate('/staking/onboarding');
-              }}
-            >
-              CONTINUE ONBOARDING
-            </StyledButton>
-          )}
-          {buttonToShow === 'VIEW_DASHBOARD' && (
-            <StyledButton
-              onClick={() => {
-                navigate('/staking/dashboard');
-              }}
-              style={{ maxWidth: '300px' }}
-            >
-              VIEW STAKING OVERVIEW
             </StyledButton>
           )}
           <BrandsSection>
@@ -502,18 +409,6 @@ const StakingLandingPage = () => {
                   rel="noreferrer"
                 >
                   <img src="/assets/gnosis-chain-logo.svg" />
-                </a>
-              </BrandImage>
-            </Brand>
-            <Brand>
-              <BrandText>POWERED BY</BrandText>
-              <BrandImage>
-                <a
-                  href="https://thegraph.com/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <img src="/assets/the-graph-logo.svg" />
                 </a>
               </BrandImage>
             </Brand>
@@ -578,35 +473,7 @@ const StakingLandingPage = () => {
       <Section
         center
         fullHeightMin
-        darkGradient
-      >
-        <StyledContainer>
-          <br />
-          <WhiteTitle>Complete control over your funds & Node</WhiteTitle>
-          <SideToSideContainer>
-            <div className="TextSide">
-              <WhiteMediumText>
-                Use our interactive HOPR Node admin interface to control, customize and track your Node with ease.
-              </WhiteMediumText>
-              <WhiteSideTitle>Features</WhiteSideTitle>
-              <WhiteSideDescription>
-                <li>View detailed real-time metrics</li>
-                <li>Manage, transfer and secure your funds in a few clicks</li>
-                <li>Directly access your Node and all of its features</li>
-                <li>Easily manage requests and transactions</li>
-              </WhiteSideDescription>
-            </div>
-            <img
-              style={{ maxWidth: '640px' }}
-              src="/assets/staking-hub-example.jpg"
-            />
-          </SideToSideContainer>
-          <CardWithAccordionSteps />
-        </StyledContainer>
-      </Section>
-      <Section
-        center
-        fullHeightMin
+        yellow
       >
         <StyledContainer>
           <br />
@@ -668,6 +535,10 @@ const StakingLandingPage = () => {
             }
           />
           <br />
+        </StyledContainer>
+      </Section>
+      <Section center>
+        <StyledContainer>
           <BigTitle>FAQ</BigTitle>
           <StyledCard className={`Faq blue`}>
             {faq.map((faqItem) => (
@@ -813,14 +684,7 @@ const faq: FaqData = [
           Safe
         </a>
         . It allows you to store assets with complete security and spin up a HOPR Node in order to earn tokens as a Node
-        runner. To create your own HOPR Safe, follow the instructions{' '}
-        <a
-          href="/staking/onboarding"
-          target="_blank"
-          rel="noreferrer"
-        >
-          here.
-        </a>
+        runner.
       </span>
     ),
   },
